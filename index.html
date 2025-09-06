@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #2d5b7c 0%, #ff8c00 100%);
+            color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .description {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .section {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 20px;
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #2d5b7c;
+            color: #1e3c5e;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #1e3c5e;
+        }
+        
+        input[type="text"] {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border 0.3s ease;
+        }
+        
+        input[type="text"]:focus {
+            border-color: #2d5b7c;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(45, 91, 124, 0.2);
+        }
+        
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            background: #2d5b7c;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+        
+        .btn:hover {
+            background: #1e3c5e;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        .btn-success {
+            background: #28a745;
+        }
+        
+        .btn-success:hover {
+            background: #218838;
+        }
+        
+        .btn:disabled {
+            background: #6c757d;
+            cursor: not-allowed;
+        }
+        
+        .location-status {
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 5px;
+            margin-top: 20px;
+            text-align: center;
+            font-weight: 500;
+        }
+        
+        .location-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .location-warning {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeeba;
+        }
+        
+        .status-icon {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .confirmation {
+            text-align: center;
+            padding: 30px;
+            display: none;
+        }
+        
+        .confirmation-icon {
+            font-size: 4rem;
+            color: #28a745;
+            margin-bottom: 20px;
+        }
+        
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .driver-id {
+            font-weight: bold;
+            color: #1e3c5e;
+            font-size: 1.1rem;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Driver Attendance System</h1>
+            <p class="description">Enter your details to record your attendance</p>
+        </header>
+        
+        <div class="section">
+            <h2 class="section-title">Driver Information</h2>
+            <div class="form-group">
+                <label for="name-input">Full Name</label>
+                <input type="text" id="name-input" placeholder="Enter your full name">
+            </div>
+            <div class="form-group">
+                <label for="id-input">Driver ID</label>
+                <input type="text" id="id-input" placeholder="Enter your driver ID">
+            </div>
+            
+            <div id="location-status" class="location-status location-warning">
+                <div class="status-icon">📍</div>
+                <p>Waiting for location access...</p>
+            </div>
+            
+            <button id="submit-btn" class="btn btn-success">
+                <span id="submit-text">Submit Attendance</span>
+                <span id="submit-loading" class="loading" style="display: none;"></span>
+            </button>
+        </div>
+        
+        <div id="confirmation" class="section confirmation">
+            <div class="confirmation-icon">✓</div>
+            <h2>Attendance Recorded Successfully!</h2>
+            <p>Your attendance has been recorded with the following details:</p>
+            <p>Name: <span id="confirm-name" class="driver-id"></span></p>
+            <p>ID: <span id="confirm-id" class="driver-id"></span></p>
+            <p>Time: <span id="confirm-time" class="driver-id"></span></p>
+            <p>Location: <span id="confirm-location" class="driver-id"></span></p>
+            <p>Your data has been sent to Google Sheets.</p>
+        </div>
+        
+        <footer>
+            <p>Driver Attendance System &copy; 2023 | Data is securely recorded</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // DOM elements
+            const nameInput = document.getElementById('name-input');
+            const idInput = document.getElementById('id-input');
+            const submitBtn = document.getElementById('submit-btn');
+            const submitText = document.getElementById('submit-text');
+            const submitLoading = document.getElementById('submit-loading');
+            const locationStatus = document.getElementById('location-status');
+            const confirmation = document.getElementById('confirmation');
+            const confirmName = document.getElementById('confirm-name');
+            const confirmId = document.getElementById('confirm-id');
+            const confirmTime = document.getElementById('confirm-time');
+            const confirmLocation = document.getElementById('confirm-location');
+            
+            let userLocation = null;
+            let locationRetrieved = false;
+            let latitude = null;
+            let longitude = null;
+            
+            // Get user's location automatically
+            getLocation();
+            
+            // Submit button event
+            submitBtn.addEventListener('click', async function() {
+                const name = nameInput.value.trim();
+                const id = idInput.value.trim();
+                
+                if (!name || !id) {
+                    alert('Please enter both your name and ID');
+                    return;
+                }
+                
+                if (!locationRetrieved) {
+                    alert('Please wait while we retrieve your location...');
+                    return;
+                }
+                
+                // Disable button and show loading
+                submitBtn.disabled = true;
+                submitText.textContent = 'Submitting...';
+                submitLoading.style.display = 'inline-block';
+                
+                try {
+                    // Send data to Google Sheets
+                    const success = await submitToGoogleSheets(name, id, latitude, longitude);
+                    
+                    if (success) {
+                        // Show confirmation with details
+                        confirmName.textContent = name;
+                        confirmId.textContent = id;
+                        confirmTime.textContent = new Date().toLocaleString();
+                        confirmLocation.textContent = userLocation;
+                        
+                        // Hide form and show confirmation
+                        document.querySelector('.section:first-of-type').style.display = 'none';
+                        confirmation.style.display = 'block';
+                        
+                        // Scroll to confirmation
+                        confirmation.scrollIntoView({ behavior: 'smooth' });
+                    } else {
+                        alert('Failed to submit attendance. Please try again.');
+                    }
+                } catch (error) {
+                    console.error('Error:', error);
+                    alert('An error occurred while submitting. Please try again.');
+                } finally {
+                    // Re-enable button
+                    submitBtn.disabled = false;
+                    submitText.textContent = 'Submit Attendance';
+                    submitLoading.style.display = 'none';
+                }
+            });
+            
+            // Function to get user's location
+            function getLocation() {
+                if (!navigator.geolocation) {
+                    locationStatus.innerHTML = `
+                        <div class="status-icon">❌</div>
+                        <p>Geolocation is not supported by this browser</p>
+                    `;
+                    locationStatus.className = 'location-status location-warning';
+                    return;
+                }
+                
+                locationStatus.innerHTML = `
+                    <div class="status-icon">📍</div>
+                    <p>Retrieving your location...</p>
+                `;
+                
+                navigator.geolocation.getCurrentPosition(
+                    function(position) {
+                        // Success callback
+                        latitude = position.coords.latitude;
+                        longitude = position.coords.longitude;
+                        
+                        // Use reverse geocoding to get address (simulated here)
+                        userLocation = `${latitude.toFixed(6)}, ${longitude.toFixed(6)}`;
+                        
+                        locationStatus.innerHTML = `
+                            <div class="status-icon">✅</div>
+                            <p>Location accessed successfully</p>
+                            <p>Coordinates: ${userLocation}</p>
+                        `;
+                        locationStatus.className = 'location-status location-success';
+                        locationRetrieved = true;
+                    },
+                    function(error) {
+                        // Error callback
+                        let errorMessage;
+                        switch(error.code) {
+                            case error.PERMISSION_DENIED:
+                                errorMessage = "Location access denied by user";
+                                break;
+                            case error.POSITION_UNAVAILABLE:
+                                errorMessage = "Location information unavailable";
+                                break;
+                            case error.TIMEOUT:
+                                errorMessage = "Location request timed out";
+                                break;
+                            default:
+                                errorMessage = "Unknown error occurred";
+                                break;
+                        }
+                        
+                        locationStatus.innerHTML = `
+                            <div class="status-icon">❌</div>
+                            <p>${errorMessage}</p>
+                            <p>Please enable location services for accurate attendance tracking</p>
+                        `;
+                        locationStatus.className = 'location-status location-warning';
+                    },
+                    {
+                        enableHighAccuracy: true,
+                        timeout: 10000,
+                        maximumAge: 60000
+                    }
+                );
+            }
+            
+            // Function to submit data to Google Sheets
+            async function submitToGoogleSheets(name, id, lat, lng) {
+                // Replace with your Google Apps Script URL
+                const scriptURL = 'https://script.google.com/macros/s/AKfycbz8FBkHc2DnaS2FmjbuCOyF1UsYblxh1FFlQovEEPyZyJif27WVyFjuHvnjQBEDUBFmfg/exec';
+                
+                // Prepare data to send
+                const data = {
+                    timestamp: new Date().toISOString(),
+                    name: name,
+                    id: id,
+                    latitude: lat,
+                    longitude: lng
+                };
+                
+                try {
+                    const response = await fetch(scriptURL, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(data)
+                    });
+                    
+                    // Since we're using no-cors mode, we can't read the response
+                    // In a real implementation, you'd use CORS and check response status
+                    return true;
+                } catch (error) {
+                    console.error('Error submitting to Google Sheets:', error);
+                    return false;
+                }
+            }
+        });
+    </script>
+</body>
+</html>
